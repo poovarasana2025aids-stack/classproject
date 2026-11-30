@@ -13,7 +13,6 @@ const registerUser = async(req,res)=>{
         if(existinguser){
             return res.status(409).json({
                 success:false,
-                exist:true,
                 message:"User already exists",
                 data:email
             })
@@ -25,7 +24,6 @@ const registerUser = async(req,res)=>{
             age
         })
         await data.save()
-
         return  res.status(200).json({
             success:true,
             message:"Data stored successfully",
@@ -33,7 +31,6 @@ const registerUser = async(req,res)=>{
         })
 
     }catch(error){
-
         return res.status(500).json({
             success:false,
             message:"Registration failed",
@@ -42,6 +39,7 @@ const registerUser = async(req,res)=>{
     }
 }
 const loginuser=async(req,res)=>{
+    try{
     const {email,password}=req.body;
     const user=await User.findOne({email})
     if (!user){
@@ -56,12 +54,25 @@ const loginuser=async(req,res)=>{
             sucess:false,
             message:"password is wrong"
 
-        })
+        });
 }
 res.status(200).json({
     success:true,
-    message:"Login success"
-})
-}
-
-module.exports={registerUser, loginuser }
+    message:"Login success",
+    data:{
+        id:user._id,
+        name:user.name,
+        password:user.password,
+        email:user.email,
+        age:user.age
+        }
+    });
+    }catch(error){
+        return res.status(500).json({
+            success: false,
+            message: "Login failed",
+            data: error.message
+        });
+    }
+};
+module.exports={registerUser, loginuser}
