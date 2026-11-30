@@ -9,7 +9,8 @@ function Login() {
   //  password:""
   // })
   const [logindata,setLogindata]=useState({
-    username:"",
+   // username:"",
+    email:"",
     password:""
   })
   const navigate=useNavigate();

@@ -7,27 +7,28 @@ import API from "../components/api";
 
 function Register() {
     const navigate=useNavigate();
-    const {register, handleSubmit, formState:{errors}}=useForm({
+    const {register, handleSubmit,formState:{errors}}=useForm({
         resolver: zodResolver(registerschema)
-    })
+    });
     
     //function 
 
     const onSubmit1=async(data)=>{
         console.log(data)
         try{
-            const response=await  API.post("/api/users/register",
+            const response=await API.post("/api/users/register",
                 data
-            )
-            console.log(response)
+            );
+            console.log("backend response:",response.data);
             if(response.data.success===true){
-                 alert("register succes")
-        navigate("/")
+                 alert("register succes");
+        navigate("/");
 
             }
         }
         catch(error){
             console.log(error);
+            alert(error.response?.data?.message || "Register failed");
         //alert("register succes")
         //navigate("/",{
           //  state:data

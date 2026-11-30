@@ -1,7 +1,23 @@
 const User = require("../models/user")
-const registerUser = async(req,res) =>{
+const registerUser = async(req,res)=>{
     try{
         const {name,email,password,age} =req.body
+        if(!name || !email || !password || !age){
+            return res.status(400).json({
+                success:false,
+                message:"All fields are required"
+            })
+        }
+        const existinguser=await User.findOne({email})
+        { /* console.log(existinguser) */}
+        if(existinguser){
+            return res.status(409).json({
+                success:false,
+                exist:true,
+                message:"User already exists",
+                data:email
+            })
+        }
         const data=new User({
             name,
             email,
@@ -9,18 +25,43 @@ const registerUser = async(req,res) =>{
             age
         })
         await data.save()
-        res.status(200).json({
+
+        return  res.status(200).json({
             success:true,
             message:"Data stored successfully",
             data:data
         })
 
     }catch(error){
-        res.status(500).json({
+
+        return res.status(500).json({
             success:false,
-            message:"Registraiton failed",
-            data:error
+            message:"Registration failed",
+            data:error.message
         })
     }
 }
-module.exports={registerUser}
+const loginuser=async(req,res)=>{
+    const {email,password}=req.body;
+    const user=await User.findOne({email})
+    if (!user){
+        return res.status(400).json({
+            success:false,
+            message:"no user id found"
+        })
+    }
+
+    if(user.password!=password){
+        return res.status(400).json({
+            sucess:false,
+            message:"password is wrong"
+
+        })
+}
+res.status(200).json({
+    success:true,
+    message:"Login success"
+})
+}
+
+module.exports={registerUser, loginuser }
