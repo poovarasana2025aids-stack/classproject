@@ -28,7 +28,7 @@ const checkendpoint=async()=>{
         { /*  <button onClick={userdata}>Button</button> 
         <button>{userdata.username}</button><br/>
         <button>{userdata.password}</button><br/>*/}
-        <button onClick={checkendpoint}>Click API</button>
+        <button onClick={checkendpoint}>Check API</button>
 
         </>
     );
