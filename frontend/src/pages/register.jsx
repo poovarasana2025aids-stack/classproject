@@ -38,11 +38,11 @@ function Register() {
     return (
         <>
         <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4"   >
-        <div className="w-full max-w-md bg-white rounded-xl shadow-md border boder-gray-100 p-8">
-            <div className="text-center md-6">
-                <h2 className="text-2xl font-bold text-gray-900">Register Page</h2>
+        
+            <div className="w-full max-w-md mx-auto p-8 flex flex-col">
+                <h2 className="text-3xl font-bold text-center mb-8 text-gray-900">Register Page</h2>
             </div>
-        </div>
+        
         <form onSubmit={handleSubmit(onSubmit1)} className="space-y-4">
             <div> </div>
             <label className="block text -sm font-medium text-gray-700 mb-1"  >Name </label>
