@@ -19,7 +19,7 @@ const registerUser = async(req,res)=>{
                 data:email
             })
         }
-        const hashedpassword=await bcrypt.hash(password,14);
+        const hashedpassword=await bcrypt.hash(password,10);
 
         const data=new User({
             name,
@@ -100,4 +100,22 @@ res.status(200).json({
         });
     }
 };
-module.exports={registerUser, loginuser}
+
+const getusers=async(req,res)=>{
+    try{
+        const users=await User.find().select("-password")
+        res.status(200).json({
+            success:true,
+            message:"data fetched",
+            data:users
+        })
+    }
+catch(error){
+    res.status(500).json({
+        success:false,
+        message:"data missing"
+    
+    });
+}
+}
+module.exports={registerUser, loginuser, getusers}
