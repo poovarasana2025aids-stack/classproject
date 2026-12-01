@@ -39,13 +39,13 @@ function Register() {
         <>
         <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4"   >
         
-            <div className="w-full max-w-md mx-auto p-8 flex flex-col">
+            <div className="w-full max-w-md p-8">
                 <h2 className="text-3xl font-bold text-center mb-8 text-gray-900">Register Page</h2>
             </div>
         
         <form onSubmit={handleSubmit(onSubmit1)} className="space-y-4">
-            <div> </div>
-            <label className="block text -sm font-medium text-gray-700 mb-1"  >Name </label>
+            <div> 
+            <label className="block text-sm font-medium text-gray-700 mb-1">Name </label>
             <input placeholder="Enter your name" type="text" {...register("name")} className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"/>
             <p>{errors.name?.message}</p>
 
@@ -60,10 +60,12 @@ function Register() {
             <label className="block text-sm font-medium text-gray-700 mb-1">Age </label>
             <input placeholder="Enter your age"  type="number" {...register("age")} className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"/>
             <p>{errors.age?.message}</p>
+            </div>
 
             <button type="submit" className="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors cursor-pointer">Submit</button>
         </form>
         </div>
+        
         </>
     );
 }
