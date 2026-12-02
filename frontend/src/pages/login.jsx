@@ -26,7 +26,7 @@ const location=useLocation();
   }
     */
     function handleChange(e){
-    e.preventDefault();
+   // e.preventDefault();
     setLogindata({
       ...logindata,
       [e.target.name]:e.target.value
@@ -38,6 +38,7 @@ const location=useLocation();
        try {
             const response=await API.post("/api/users/login",logindata)
             if (response.data.success===true){
+               localStorage.setItem("token",response.data.token)
                 alert("Login Success");
                 navigate("/dashboard", {
                     state: response.data.user
@@ -45,7 +46,7 @@ const location=useLocation();
             }
         }
         catch (error) {
-            console.log(error);
+            console.log(error.response.data);
         }
     };
 
