@@ -12,13 +12,10 @@ function Register() {
     });
     
     //function 
-
     const onSubmit1=async(data)=>{
         console.log(data)
         try{
-            const response=await API.post("/api/users/register",
-                data
-            );
+            const response=await API.post("/api/users/register",data );
             console.log("backend response:",response.data);
             if(response.data.success===true){
                  alert("register succes");
