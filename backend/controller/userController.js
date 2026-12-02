@@ -61,7 +61,13 @@ const loginuser=async(req,res)=>{
     try{
     const {email,password}=req.body;
     // const hashedpassword=await bcrypt.hash(password,10);
-
+       // if(!email ||!password){
+         //   return res.status(400).json({
+           //     success:false,
+             //   message:"email and password are required"
+      //      })
+       // }
+    
     const user=await User.findOne({email})
     if (!user){
         return res.status(400).json({
@@ -81,35 +87,30 @@ const loginuser=async(req,res)=>{
         });
 }
 
-
 const token=JWT.sign({
     id:user._id,
     role:"user"
 },
 process.env.JWT_SECRET,{
-    expiresIn:process.env.JWT_EXPIRES
+    expiresIn:"1d"
 })
 console.log(token)
 res.status(200).json({
     success:true,
     message:"Login success",
     token:token,
-    data:{
+    user:{
         id:user._id,
         name:user.name,
-        token:token,
-   //   {/*   password:user.password,*/}
         email:user.email,
-
         age:user.age
         }
     });
     }catch(error){
-        
-        return res.status(500).json({
+        res.status(500).json({
             success: false,
-            message: "Login failed",
-            data: error.message
+            message: "Login failed"
+           //  data: error.message
             
         });
     }
