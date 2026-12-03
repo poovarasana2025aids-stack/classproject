@@ -18,5 +18,5 @@ app.use("/api/users", authRoutes);
 app.use(errorhandlingmiddleware)
 
 app.listen(5001,()=>{
-    console.log("Server is running on port 5001")
+    console.log("Server side is running on port 5001")
 })
