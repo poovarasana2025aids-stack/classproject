@@ -1,7 +1,7 @@
 const authorizedrole=(...allowedRoles)=>{
     return (req,res,next)=>{
         if(!req.user){
-            return res.status("401").json({
+            return res.status(401).json({
                 success:false,
                 message:"Authentication required"
             })

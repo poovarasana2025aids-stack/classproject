@@ -21,6 +21,8 @@ function Register() {
                  alert("register succes");
         navigate("/");
 
+            }else{
+                alert(response.data.message)
             }
         }
         catch(error){
