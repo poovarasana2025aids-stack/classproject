@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom';
 import API from "../components/api";
-import {jwtDecode} from 'jwt-decode';
+import {jwtDecode} from "jwt-decode";
 function Login() {
  // const [email, setEmail] = useState("")
   // const [password, setPassword] = useState("")
@@ -43,17 +43,21 @@ const location=useLocation();
                console.log(decode)
                if(decode.role==="admin"){
                 alert("Login success")
-                navigate("adminlayout/admindashboard",{state:response.data.user})
+                navigate("adminlayout/admindashboard",{state:response.data.data})
                }else{ 
                 alert("Login Success");
                 navigate("/dashboard", {
-                    state: response.data.user
+                    state: response.data.data
                 })
             }
         }
       }
         catch (error) {
-            console.log(error.response.data);
+          alert(error.response?.data?.message)
+           console.log("Status code",error.response?.status);
+            console.log("backend response",error.response?.data);
+            
+            
         }
     };
 

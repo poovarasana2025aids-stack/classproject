@@ -50,13 +50,14 @@ const registerUser = async(req,res)=>{
                 data: error.message
             })
         }
-        return res.status(500).json({
-            success:false,
-            message:"Registration failed",
-            data:error.message
-        })
+        next(error)
+      //  return res.status(500).json({
+         //   success:false,
+           // message:"Registration failed",
+            //data:error.message
+        }
     }
-}
+
 const loginuser=async(req,res)=>{
     try{
     const {email,password}=req.body;
@@ -107,14 +108,15 @@ res.status(200).json({
         }
     });
     }catch(error){
-        res.status(500).json({
-            success: false,
-            message: "Login failed"
-           //  data: error.message
+        next(error)
+       // res.status(500).json({
+         //   success: false,
+           // message: "Login failed"
+           //  data: error.messag
             
-        });
+        }
     }
-};
+
 
 
 module.exports={registerUser,loginuser}
