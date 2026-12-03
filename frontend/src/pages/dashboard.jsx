@@ -17,7 +17,7 @@ useEffect(()=>{
 },[]);
 
 const checkendpoint=async()=>{
-    const response=await API.get("/api/get");
+    const response=await API.get("/api/users/getuserbyid");
     console.log(response.data)
 }
 
