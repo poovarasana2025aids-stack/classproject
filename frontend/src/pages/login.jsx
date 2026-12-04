@@ -35,8 +35,8 @@ const location=useLocation();
 
   const handlesubmit=async(event)=>{
     event.preventDefault()
-       try {
-            const response=await API.post("/api/users/login",logindata)
+       try{
+            const response=await API.post("/api/auth/login",logindata)
             if (response.data.success===true){
                localStorage.setItem("token",response.data.token)
                const decode=jwtDecode(response.data.token)
@@ -51,8 +51,7 @@ const location=useLocation();
                 })
             }
         }
-      }
-        catch (error) {
+      }catch(error){
           alert(error.response?.data?.message)
            console.log("Status code",error.response?.status);
             console.log("backend response",error.response?.data);
