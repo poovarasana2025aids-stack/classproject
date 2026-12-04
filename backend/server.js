@@ -10,13 +10,33 @@ const userRoutes = require("./routes/userRoutes")
 const authRoutes = require("./routes/authRoutes")
 const errorhandlingmiddleware = require("./middleware/errorhandlingmiddleware")
 const app = express()
-app.use(cors())
+
+const allowedorigins=[
+     "http://localhost:5173"
+]
+const corsOptions={
+    origin:function(origin,callback){
+        if(!origin){
+            return callback(null,true)
+        }
+        if(allowedorigins.includes(origin)){
+            callback(null,true)
+        }else{
+            callback(new Error("Not aloowed by CORS"))
+        }
+    },
+    method:["GET","POST","PUT","DELETE","PATCH"],
+    allowedheader:["Content-type","Authorization"]
+
+}
+
+app.use(cors(corsOptions))
 app.use(express.json())
 
 app.use("/api/users", userRoutes);
-app.use("/api/users", authRoutes);
+app.use("/api/auth", authRoutes);
 app.use(errorhandlingmiddleware)
 
 app.listen(5001,()=>{
-    console.log("Server side is running on port 5001")
+    console.log("Server is running on port 5001")
 })
