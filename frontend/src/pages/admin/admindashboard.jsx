@@ -23,6 +23,7 @@ const [usedata,setUsedata]=useState([])
     return (
         <>
         <div>Dashboard</div>
+        {usedata.length>0? (
         <table>
         <thead>
             <tr>
@@ -47,6 +48,9 @@ const [usedata,setUsedata]=useState([])
         }
         </tbody>
         </table>
+        ):(
+            <h3>No data found</h3>
+        )}
         </>
       );
 }

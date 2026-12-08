@@ -9,19 +9,9 @@ const upload = require("../middleware/uploadmiddleware");
 router.get("/getusers",authmiddleware,authorizedrole("admin"),getusers)
 router.get("/getuserbyid",authmiddleware,getuserbyid)
 router.patch("/updateuserprofile",authmiddleware,authorizedrole("admin"),updateuserprofile)
-router.post(
-  "/upload-profile-photo",
-  authmiddleware,
-  upload.single("profilePhoto"),
-  uploadProfilePhoto
-);
 
-
-router.get(
-  "/get-profile-photo",
-  authmiddleware,
-  getProfilePhoto
-);
+router.post("/upload-profile-photo",authmiddleware,upload.single("profilePhoto"),uploadProfilePhoto);
+router.get("/get-profile-photo",authmiddleware,getProfilePhoto);
 
 
 module.exports = router;

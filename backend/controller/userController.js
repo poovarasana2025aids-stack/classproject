@@ -164,7 +164,7 @@ const getProfilePhoto = async (req, res) => {
       Key: user.profilePhotoKey
     });
 
-    // Generate a temporary URL valid for one hour
+    // Generate a temporary URL valid for one hour as 3600 seconds
     const imageUrl = await getSignedUrl(s3, command, {
       expiresIn: 3600
     });
