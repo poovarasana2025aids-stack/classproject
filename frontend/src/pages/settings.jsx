@@ -1,6 +1,6 @@
 function Settings() {
     return (  
-        <h1>My Settings</h1>
+        <h1>My Settings page</h1>
     );
 }
 
