@@ -1,4 +1,7 @@
 const User=require("../models/user")
+const { PutObjectCommand } = require("@aws-sdk/client-s3");
+const crypto = require("crypto");
+const s3 = require("../config/s3");
 
 const getusers=async(req,res)=>{
     try{
@@ -85,4 +88,54 @@ const updateuserprofile=async(req,res,next)=>{
         next(error)
     }
 }
-module.exports = {getusers,getuserbyid,updateuserprofile};
+const uploadProfilePhoto = async (req, res) => {
+  try {
+    // Check whether an image was uploaded
+    if (!req.file) {
+      return res.status(400).json({
+        success: false,
+        message: "Please upload an image"
+      });
+    }
+
+    // Generate a unique filename
+    const fileExtension = req.file.mimetype.split("/")[1];
+    const fileName = `profile-photos/${req.user.id}/${crypto.randomUUID()}.${fileExtension}`;
+
+    // Upload image to S3
+    const command = new PutObjectCommand({
+      Bucket: process.env.AWS_S3_BUCKET_NAME,
+      Key: fileName,
+      Body: req.file.buffer,
+      ContentType: req.file.mimetype
+    });
+
+    await s3.send(command);
+    const updatedUser = await User.findByIdAndUpdate(
+        req.user.id,
+        {
+            profilePhotoKey: fileName
+        },
+        {
+            new: true
+        }
+    );
+    if (!updatedUser) {
+        return res.status(404).json({
+        success: false,
+        message: "User not found"
+    });
+}
+    return res.status(200).json({
+      success: true,
+      message: "Profile photo uploaded successfully",
+      imageKey: fileName
+    });
+
+  } catch (error) {
+    console.error("Profile photo upload error:", error);
+
+   next(error)
+  }
+};
+module.exports = {getusers,getuserbyid,updateuserprofile,uploadProfilePhoto};
