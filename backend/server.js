@@ -42,7 +42,7 @@ app.use("/api/users",limiter, authRoutes);
 app.use(errorhandlingmiddleware)
 
 connectDB().then(()=>{
-app.listen(5001,()=>{
+app.listen(5001,"0.0.0.0",()=>{
     console.log("Server is running on port 5001")
 })
 })
