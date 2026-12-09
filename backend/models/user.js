@@ -25,7 +25,7 @@ const userSchema = new mongoose.Schema({
         type:String,
         default:"user"
     },
-    profilePhotoKey:{
+    profilePhoto:{
         type:String,
         default:null
     },

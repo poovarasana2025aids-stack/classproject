@@ -67,7 +67,7 @@ const updateuserprofile=async(req,res,next)=>{
             update,
             {
                 new:true,
-                runValidation:true
+                runValidators:true
             }
         ).select("-password")
         if(!updateuser){
@@ -77,7 +77,7 @@ const updateuserprofile=async(req,res,next)=>{
             })
         }
         res.status(200).json({
-            success:false,
+            success:true,
             message:"User profile updated successfully",
             data:updateuser
         })
