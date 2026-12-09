@@ -4,7 +4,7 @@ const cors = require("cors")
 const connectDB = require("./config/db")
 const dotenv = require("dotenv")
 dotenv.config()
-connectDB()
+//connectDB()
 
 const userRoutes = require("./routes/userRoutes")
 const authRoutes = require("./routes/authRoutes")
@@ -14,7 +14,7 @@ const app = express()
 
 const allowedorigins=[
      "http://localhost:5173",
-     "classproject-ochre.vercel.app"
+     "https://classproject-ochre.vercel.app"
 ]
 const corsOptions={
     origin:function(origin,callback){
@@ -41,6 +41,8 @@ app.use("/api/users",limiter, userRoutes);
 app.use("/api/users",limiter, authRoutes);
 app.use(errorhandlingmiddleware)
 
+connectDB().then(()=>{
 app.listen(5001,()=>{
     console.log("Server is running on port 5001")
+})
 })
