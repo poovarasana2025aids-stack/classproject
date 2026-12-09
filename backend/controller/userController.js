@@ -157,7 +157,7 @@ const getProfilePhoto = async (req, res) => {
     }
 
     // Check whether the user has uploaded a photo
-    if (!user.profilePhotoKey) {
+    if (!user.profilePhoto) {
       return res.status(404).json({
         success: false,
         message: "Profile photo not found"
@@ -167,7 +167,7 @@ const getProfilePhoto = async (req, res) => {
     return res.status(200).json({
       success: true,
       message: "Profile photo retrieved successfully",
-      imageUrl: user.profilePhotoKey
+      imageUrl: user.profilePhoto
     });
 
   } catch (error) {
