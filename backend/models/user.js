@@ -28,7 +28,11 @@ const userSchema = new mongoose.Schema({
     profilePhotoKey:{
         type:String,
         default:null
-    }
+    },
+    profilePhotoPublicId:{
+        type:String,
+        default:null
+}
 })
 
 module.exports = mongoose.model("User",userSchema);

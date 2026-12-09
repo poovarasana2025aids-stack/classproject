@@ -1,7 +1,5 @@
 const User=require("../models/user")
-const { PutObjectCommand } = require("@aws-sdk/client-s3");
-const crypto = require("crypto");
-const s3 = require("../config/s3");
+const cloudinary = require("../config/cloudinary");
 
 const getusers=async(req,res)=>{
     try{
@@ -88,7 +86,7 @@ const updateuserprofile=async(req,res,next)=>{
         next(error)
     }
 }
-const uploadProfilePhoto = async (req, res) => {
+const uploadProfilePhoto = async (req, res,next) => {
   try {
     // Check whether an image was uploaded
     if (!req.file) {
@@ -98,40 +96,48 @@ const uploadProfilePhoto = async (req, res) => {
       });
     }
 
-    // Generate a unique filename
-    const fileExtension = req.file.mimetype.split("/")[1];
-    const fileName = `profile-photos/${req.user.id}/${crypto.randomUUID()}.${fileExtension}`;
+    const result = await new Promise((resolve, reject) => {
+            cloudinary.uploader.upload_stream(
+                {
+                    folder: "profile-photos",
+                    public_id: req.user.id,
+                    resource_type: "image",
+                    overwrite: true
+                },
+                (error, result) => {
+                    if (error) {
+                        reject(error);
+                    } else {
+                        resolve(result);
+                    }
+                }
+            ).end(req.file.buffer);
+        });
 
-    // Upload image to S3
-    const command = new PutObjectCommand({
-      Bucket: process.env.AWS_S3_BUCKET_NAME,
-      Key: fileName,
-      Body: req.file.buffer,
-      ContentType: req.file.mimetype
-    });
+        const updateUser = await User.findByIdAndUpdate(
+            req.user.id,
+            {
+                profilePhoto: result.secure_url,
+                profilePhotoPublicId: result.public_id
+            },
+            {
+                new: true
+            }
+        );
 
-    await s3.send(command);
-    const updatedUser = await User.findByIdAndUpdate(
-        req.user.id,
-        {
-            profilePhotoKey: fileName
-        },
-        {
-            new: true
+        if (!updateUser) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found"
+            });
         }
-    );
-    if (!updatedUser) {
-        return res.status(404).json({
-        success: false,
-        message: "User not found"
-    });
-}
-    return res.status(200).json({
-      success: true,
-      message: "Profile photo uploaded successfully",
-      imageKey: fileName
-    });
 
+        return res.status(200).json({
+            success: true,
+            message: "Profile photo uploaded successfully",
+            imageUrl: result.secure_url,
+            publicId: result.public_id
+        });
   } catch (error) {
     console.error("Profile photo upload error:", error);
 
@@ -158,21 +164,10 @@ const getProfilePhoto = async (req, res) => {
       });
     }
 
-    // Create a command to retrieve the S3 object
-    const command = new GetObjectCommand({
-      Bucket: process.env.AWS_S3_BUCKET_NAME,
-      Key: user.profilePhotoKey
-    });
-
-    // Generate a temporary URL valid for one hour as 3600 seconds
-    const imageUrl = await getSignedUrl(s3, command, {
-      expiresIn: 3600
-    });
-
     return res.status(200).json({
       success: true,
       message: "Profile photo retrieved successfully",
-      imageUrl
+      imageUrl: user.profilePhotoKey
     });
 
   } catch (error) {
