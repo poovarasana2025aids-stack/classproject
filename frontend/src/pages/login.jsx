@@ -74,7 +74,7 @@ const location=useLocation();
       <form onSubmit={handlesubmit} className="w-full max-w-md bg-white p-8 rounded-xl shadow-lg">
       <h2 className="text-3xl font-bold text-center text-gray-800 mb-8">Login</h2>
       <div className="mb-5">
-        <label className="block text-sm font-semibold text-gray-700 mb-2">Email</label>
+        <label className="block text-sm font-semibold text-gray-700 mb-2">Email ID</label>
         <input type="email" placeholder="Enter email" name="email" onChange={handleChange}
           className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"/>
       </div>
