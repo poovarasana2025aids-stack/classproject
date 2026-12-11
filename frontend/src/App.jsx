@@ -5,19 +5,22 @@ import viteLogo from './assets/vite.svg'
 import './App.css'
 import { BrowserRouter,Routes,Route } from 'react-router-dom'
 import Login from './pages/login'
-import Tasks from '../src/pages/tasks'
+import Tasks from './pages/tasks'
 import Projects from './pages/projects'
 import Team from './pages/team'
 import Clients from './pages/clients'
 import Dashboard from './pages/dashboard'
 import Calender from './pages/calender'
 import Settings from './pages/settings'
+import Account from "./pages/account";
+
 import Register from './pages/register'
 import UserDetails from './pages/admin/userdetails'
 import Admin from './pages/admin/adminlayout'
 import AdminSettings from './pages/admin/adminsettings'
 import AdminDashboard from './pages/admin/admindashboard'
 import MemberApprovals from './pages/admin/memberapprovals'
+import WorkspaceLayout from "./pages/workspacelayout";
 
 
 function App() {
@@ -44,13 +47,27 @@ function App() {
     <BrowserRouter>
     <Routes>
       <Route path="/" element={<Login/>}/>
-      <Route path="/tasks" element={<Tasks/>}/>
-      <Route path="/projects" element={<Projects/>}/>
-      <Route path="/team" element={<Team/>}/>
-      <Route path="/clients" element={<Clients/>}/>
-      <Route path="/dashboard" element={<Dashboard/>}/>
-      <Route path="/calender" element={<Calender/>}/>
-      <Route path="/settings" element={<Settings/>}/>
+      <Route element={<WorkspaceLayout />}>
+
+            <Route path="/dashboard" element={<Dashboard />} />
+
+            <Route path="/team" element={<Team />} />
+
+            <Route path="/tasks" element={<Tasks />} />
+
+            <Route path="/projects" element={<Projects />} />
+
+            <Route path="/clients" element={<Clients />} />
+
+            <Route path="/calender" element={<Calender />} />
+
+            <Route path="/settings" element={<Settings />} />
+
+            <Route path="/account" element={<Account />} />
+
+          </Route>
+
+
       <Route path="/register" element={<Register/>}/>
       <Route path="/adminlayout" element={<Admin/>}>
         <Route path="admindashboard" element={<AdminDashboard/>}/>
@@ -85,8 +102,8 @@ function App() {
       /*  comments
        hi
        hello
-      */
-    }
+      */}
+    
 
   </>
   )

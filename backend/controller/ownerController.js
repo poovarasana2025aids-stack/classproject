@@ -1,25 +1,53 @@
 
-const User = require("../models/user");
 const mongoose = require("mongoose");
+const User = require("../models/user");
 
-// Get all members waiting for owner approval
+// GET PENDING MEMBERS
 const getPendingMembers = async (req, res, next) => {
     try {
         const members = await User.find({
-            approvalStatus: "pending"
-        }).select("-password");
+            approvalStatus: "pending",
+            role: { $ne: "admin" }
+        })
+            .select("-password")
+            .sort({ createdAt: -1 });
 
         return res.status(200).json({
             success: true,
             message: "Pending members fetched successfully",
             data: members
         });
+
     } catch (error) {
         next(error);
     }
 };
 
-// Approve a member
+
+// GET APPROVED MEMBERS
+const getWorkspaceMembers = async (req, res, next) => {
+    try {
+        const members = await User.find({
+            approvalStatus: "approved",
+            role: { $ne: "admin" },
+            _id: { $ne: req.user.id }
+        })
+            .select("_id name email profilePhoto")
+            .sort({ name: 1 });
+
+        return res.status(200).json({
+            success: true,
+            message: "Approved members fetched successfully",
+            data: members
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
+
+
+// APPROVE MEMBER
 const approveMember = async (req, res, next) => {
     try {
         const { id } = req.params;
@@ -68,12 +96,14 @@ const approveMember = async (req, res, next) => {
                 approvalStatus: member.approvalStatus
             }
         });
+
     } catch (error) {
         next(error);
     }
 };
 
-// Reject a member
+
+// REJECT MEMBER
 const rejectMember = async (req, res, next) => {
     try {
         const { id } = req.params;
@@ -122,13 +152,16 @@ const rejectMember = async (req, res, next) => {
                 approvalStatus: member.approvalStatus
             }
         });
+
     } catch (error) {
         next(error);
     }
 };
 
+
 module.exports = {
     getPendingMembers,
+    getWorkspaceMembers,
     approveMember,
     rejectMember
 };

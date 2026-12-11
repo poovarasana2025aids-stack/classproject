@@ -1,16 +1,18 @@
+
 const express = require("express");
 const router = express.Router();
 
 const authmiddleware = require("../middleware/authmiddleware");
 
 const {
-  createTask,
-  getTasks,
-  getTaskById,
-  updateTask,
-  deleteTask,
+    createTask,
+    getTasks,
+    getTaskById,
+    updateTask,
+    deleteTask
 } = require("../controller/taskController");
 
+// All task APIs require an approved, authenticated user
 router.use(authmiddleware);
 
 router.post("/", createTask);

@@ -10,6 +10,7 @@ const userRoutes = require("./routes/userRoutes")
 const authRoutes = require("./routes/authRoutes")
 const taskRoutes = require("./routes/taskRoutes");
 const ownerRoutes = require("./routes/ownerRoutes")
+const projectRoutes = require("./routes/projectRoutes");
 const errorhandlingmiddleware = require("./middleware/errorhandlingmiddleware")
 const limiter = require("./middleware/ratelimitmiddleware")
 const app = express()
@@ -43,6 +44,7 @@ app.use("/api/users",limiter, userRoutes);
 app.use("/api/users",limiter, authRoutes);
 app.use("/api/tasks", taskRoutes);
 app.use("/api/owner", ownerRoutes);
+app.use("/api/projects", projectRoutes);
 app.use(errorhandlingmiddleware)
 
 connectDB().then(()=>{

@@ -7,30 +7,19 @@ const authorizedrole = require("../middleware/rolemiddleware");
 
 const {
     getPendingMembers,
+    getWorkspaceMembers,
     approveMember,
     rejectMember
 } = require("../controller/ownerController");
 
-// All owner routes require login and admin role
-router.get(
-    "/pending-members",
-    authmiddleware,
-    authorizedrole("admin"),
-    getPendingMembers
-);
+// Every owner API requires admin authentication
+router.use(authmiddleware);
+router.use(authorizedrole("admin"));
 
-router.patch(
-    "/member/:id/approve",
-    authmiddleware,
-    authorizedrole("admin"),
-    approveMember
-);
+router.get("/members", getWorkspaceMembers);
+router.get("/pending-members", getPendingMembers);
 
-router.patch(
-    "/member/:id/reject",
-    authmiddleware,
-    authorizedrole("admin"),
-    rejectMember
-);
+router.patch("/member/:id/approve", approveMember);
+router.patch("/member/:id/reject", rejectMember);
 
 module.exports = router;

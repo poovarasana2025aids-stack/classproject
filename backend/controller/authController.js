@@ -27,6 +27,7 @@ const registerUser = async(req,res,next)=>{
             email,
             password:hashedpassword,
             age,
+            role: "user",
             approvalStatus: "pending"
         })
         await data.save()
@@ -118,7 +119,10 @@ res.status(200).json({
         id:user._id,
         name:user.name,
         email:user.email,
-        age:user.age
+        age:user.age,
+        role: user.role,
+        approvalStatus: user.approvalStatus,
+        profilePhoto: user.profilePhoto
         }
     });
     }catch(error){

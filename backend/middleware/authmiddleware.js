@@ -15,7 +15,7 @@ const authmiddleware=async(req,res,next)=>{
 
     const user=await User.findById(decoded.id).select("_id role approvalStatus")
     if(!user){
-        return res.status(400).json({
+        return res.status(401).json({
             success:false,
             message:"User account not found"
         })
