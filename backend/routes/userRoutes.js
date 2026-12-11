@@ -6,9 +6,9 @@ const authmiddleware = require("../middleware/authmiddleware");
 const authorizedrole = require("../middleware/rolemiddleware");
 const upload = require("../middleware/uploadmiddleware");
 
-router.get("/getusers",authmiddleware,authorizedrole("admin"),getusers)
+router.get("/getusers",authmiddleware,authorizedrole("admin","user"),getusers)
 router.get("/getuserbyid",authmiddleware,getuserbyid)
-router.patch("/updateuserprofile",authmiddleware,authorizedrole("admin"),updateuserprofile)
+router.patch("/updateuserprofile",authmiddleware,authorizedrole("admin","user"),updateuserprofile)
 
 router.post("/upload-profile-photo",authmiddleware,upload.single("profilePhoto"),uploadProfilePhoto);
 router.get("/get-profile-photo",authmiddleware,getProfilePhoto);

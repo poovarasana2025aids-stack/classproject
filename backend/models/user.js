@@ -25,6 +25,11 @@ const userSchema = new mongoose.Schema({
         type:String,
         default:"user"
     },
+    approvalStatus: {
+    type: String,
+    enum: ["pending", "approved", "rejected"],
+    default: "approved"
+},
     profilePhoto:{
         type:String,
         default:null

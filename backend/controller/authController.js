@@ -2,7 +2,7 @@ const User = require("../models/user")
 const bcrypt=require("bcrypt")
 const JWT=require("jsonwebtoken")
 
-const registerUser = async(req,res)=>{
+const registerUser = async(req,res,next)=>{
     try{
         const {name,email,password,age}=req.body
       //  if(!name || !email || !password || !age){
@@ -26,7 +26,8 @@ const registerUser = async(req,res)=>{
             name,
             email,
             password:hashedpassword,
-            age
+            age,
+            approvalStatus: "pending"
         })
         await data.save()
         return  res.status(200).json({
@@ -58,7 +59,7 @@ const registerUser = async(req,res)=>{
         }
     }
 
-const loginuser=async(req,res)=>{
+const loginuser=async(req,res,next)=>{
     try{
     const {email,password}=req.body;
     // const hashedpassword=await bcrypt.hash(password,10);
@@ -86,6 +87,19 @@ const loginuser=async(req,res)=>{
             message:"password is wrong"
 
         });
+}
+if (user.approvalStatus === "pending") {
+    return res.status(403).json({
+        success: false,
+        message: "Your account is waiting for owner approval"
+    })
+}
+
+if (user.approvalStatus === "rejected") {
+    return res.status(403).json({
+        success: false,
+        message: "Your account registration was rejected"
+    })
 }
 
 const token=JWT.sign({

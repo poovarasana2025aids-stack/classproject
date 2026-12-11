@@ -13,13 +13,21 @@ const authmiddleware=async(req,res,next)=>{
     const token=authheader.split(" ")[1]
     const decoded=jwt.verify(token,process.env.JWT_SECRET)
 
-    const user=await User.findById(decoded.id).select("_id role")
+    const user=await User.findById(decoded.id).select("_id role approvalStatus")
     if(!user){
         return res.status(400).json({
             success:false,
             message:"User account not found"
         })
     }
+      if (user.approvalStatus !== "approved") {
+            return res.status(403).json({
+                success: false,
+                message: user.approvalStatus === "rejected"
+                    ? "Your account has been rejected"
+                    : "Your account is waiting for owner approval"
+            });
+        }
     req.user={
         id:user._id,
         role:user.role

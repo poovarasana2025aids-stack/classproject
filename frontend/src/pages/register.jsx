@@ -18,7 +18,7 @@ function Register() {
             const response=await API.post("/api/users/register",data );
             console.log("backend response:",response.data);
             if(response.data.success===true){
-                 alert("register succes");
+                 alert("Registration successful! Please wait for owner approval before logging in.");
         navigate("/");
 
             }else{

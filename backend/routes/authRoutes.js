@@ -7,7 +7,7 @@ const { getusers,getuserbyid }=require("../controller/userController");
 
 router.post("/register",registerUser);
 router.post("/login",loginuser);
-router.get("/getusers",authmiddleware,authorizedrole("admin"),getusers)
+router.get("/getusers",authmiddleware,authorizedrole("admin","user"),getusers)
 
 router.get("/getuserbyid",authmiddleware,getuserbyid)
 

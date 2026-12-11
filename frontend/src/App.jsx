@@ -17,6 +17,7 @@ import UserDetails from './pages/admin/userdetails'
 import Admin from './pages/admin/adminlayout'
 import AdminSettings from './pages/admin/adminsettings'
 import AdminDashboard from './pages/admin/admindashboard'
+import MemberApprovals from './pages/admin/memberapprovals'
 
 
 function App() {
@@ -53,6 +54,7 @@ function App() {
       <Route path="/register" element={<Register/>}/>
       <Route path="/adminlayout" element={<Admin/>}>
         <Route path="admindashboard" element={<AdminDashboard/>}/>
+        <Route path="memberapprovals" element={<MemberApprovals/>}/>
         <Route path="userdetails" element={<UserDetails/>}/>
         <Route path="adminsettings" element={<AdminSettings/>}/>
       </Route>

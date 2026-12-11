@@ -43,11 +43,11 @@ const location=useLocation();
                console.log(decode)
                if(decode.role==="admin"){
                 alert("Login success")
-                navigate("adminlayout/admindashboard",{state:response.data.data})
+                navigate("adminlayout/admindashboard",{state:response.data.user})
                }else{ 
                 alert("Login Success");
                 navigate("/dashboard", {
-                    state: response.data.data
+                    state: response.data.user
                 })
             }
         }
